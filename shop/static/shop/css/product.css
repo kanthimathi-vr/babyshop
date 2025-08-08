@@ -1,0 +1,114 @@
+/* Product Header */
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 30px 0 20px;
+  font-size: 16px;
+}
+.filter-button {
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  background-color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Grid Layout */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+/* Card */
+.product-card {
+  background-color: #e0f4fc;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  padding: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease-in-out;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+}
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #00bcd4;
+  color: white;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 0 0 8px 0;
+  font-weight: bold;
+}
+
+/* Image */
+.product-image {
+  text-align: center;
+  padding: 10px;
+}
+.product-image img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+}
+
+/* Info */
+.product-info h3 {
+  font-size: 18px;
+  margin: 10px 0 5px;
+  color: #003b5c;
+}
+.rating {
+  color: #ffd700;
+  font-size: 16px;
+  margin: 5px 0;
+}
+.price-box {
+  font-size: 16px;
+  margin: 5px 0 10px;
+}
+.price-box .mrp {
+  text-decoration: line-through;
+  color: #888;
+  margin-right: 8px;
+}
+.price-box .price {
+  font-weight: bold;
+  color: #003b5c;
+}
+.buy-button {
+  display: inline-block;
+  background-color: #00bcd4;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  /* float: right; */
+  text-decoration: none;
+}
+
+/* Pagination */
+.pagination {
+  text-align: center;
+  margin-top: 30px;
+}
+.pagination a, .pagination span {
+  display: inline-block;
+  margin: 0 5px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  color: #003b5c;
+  text-decoration: none;
+}
+.pagination .current {
+  background-color: #00bcd4;
+  color: white;
+  font-weight: bold;
+}

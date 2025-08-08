@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: django-app
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn babyshop.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: babyshop.settings
+      - key: SECRET_KEY
+        value: your-django-secret-key
+      - key: DEBUG
+        value: "False"

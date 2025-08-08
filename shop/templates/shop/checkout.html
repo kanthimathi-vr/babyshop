@@ -1,0 +1,306 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb">
+  <a href="{% url 'home' %}">Home</a> &gt; 
+  <a href="{% url 'cart_view' %}">Add to Cart</a> &gt; 
+  Payments
+</div>
+
+<h2 class="section-title">Details</h2>
+
+<div class="checkout-container">
+  <form method="post" action="{% url 'checkout' %}">
+    {% csrf_token %}
+    <div class="details-form">
+      <div class="form-group">
+        {{ form.first_name.label_tag }}
+        {{ form.first_name }}
+        {% if form.first_name.errors %}
+          <div class="error">{{ form.first_name.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        {{ form.company_name.label_tag }}
+        {{ form.company_name }}
+        {% if form.company_name.errors %}
+          <div class="error">{{ form.company_name.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        {{ form.street_address.label_tag }}
+        {{ form.street_address }}
+        {% if form.street_address.errors %}
+          <div class="error">{{ form.street_address.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        {{ form.apartment.label_tag }}
+        {{ form.apartment }}
+        {% if form.apartment.errors %}
+          <div class="error">{{ form.apartment.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        {{ form.city.label_tag }} <span class="required">*</span>
+        {{ form.city }}
+        {% if form.city.errors %}
+          <div class="error">{{ form.city.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        {{ form.phone.label_tag }} <span class="required">*</span>
+        {{ form.phone }}
+        {% if form.phone.errors %}
+          <div class="error">{{ form.phone.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        {{ form.email.label_tag }} <span class="required">*</span>
+        {{ form.email }}
+        {% if form.email.errors %}
+          <div class="error">{{ form.email.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="save-info">
+        {{ form.save_info }} 
+        <label for="{{ form.save_info.id_for_label }}">Save this information for faster check-out next time</label>
+        {% if form.save_info.errors %}
+          <div class="error">{{ form.save_info.errors }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="cart-summary">
+        <h4>Your Items</h4>
+<ul>
+  {% for item_id, item in cart.items %}
+    <li>{{ item.name }} ({{ item.quantity }} × ₹{{ item.price }})</li>
+  {% endfor %}
+</ul>
+
+      <h3>Cart Total</h3>
+      <div class="summary-row"><span>Subtotal:</span> <span>₹{{ total }}</span></div>
+      <div class="summary-row"><span>Discount:</span> <span>₹{{ discount }}</span></div>
+      <div class="summary-row"><span>Shipping:</span> <span>{% if shipping == 0 %}Free{% else %}₹{{ shipping }}{% endif %}</span></div>
+      <div class="summary-row total"><span>Total:</span> <span>₹{{ grand_total }}</span></div>
+<h4>Payment Method</h4>
+<div class="payment-methods">
+  <input type="radio" id="gpay" name="payment_method" value="gpay" {% if form.payment_method.value == "gpay" %}checked{% endif %}>
+  <label for="gpay" class="payment-btn">
+    <i class="bi bi-google"></i> GPay
+  </label>
+
+  <input type="radio" id="applepay" name="payment_method" value="applepay" {% if form.payment_method.value == "applepay" %}checked{% endif %}>
+  <label for="applepay" class="payment-btn">
+    <i class="bi bi-apple"></i> Apple Pay
+  </label>
+
+  <input type="radio" id="amazonpay" name="payment_method" value="amazonpay" {% if form.payment_method.value == "amazonpay" %}checked{% endif %}>
+  <label for="amazonpay" class="payment-btn">
+    <i class="bi bi-amazon"></i> Amazon Pay
+  </label>
+
+  <input type="radio" id="paypal" name="payment_method" value="paypal" {% if form.payment_method.value == "paypal" %}checked{% endif %}>
+  <label for="paypal" class="payment-btn">
+    <i class="bi bi-paypal"></i> PayPal
+  </label>
+
+  <input type="radio" id="mastercard" name="payment_method" value="mastercard" {% if form.payment_method.value == "mastercard" %}checked{% endif %}>
+  <label for="mastercard" class="payment-btn">
+    <i class="bi bi-credit-card-2-front-fill"></i> Mastercard
+  </label>
+
+  <input type="radio" id="addcard" name="payment_method" value="add" {% if form.payment_method.value == "add" %}checked{% endif %}>
+  <label for="addcard" class="payment-btn">
+    <i class="bi bi-plus-circle"></i> Add Card
+  </label>
+</div>
+
+<div class="cod-option">
+  <input type="radio" id="cod" name="payment_method" value="cod" {% if not form.payment_method.value or form.payment_method.value == "cod" %}checked{% endif %}>
+  <label for="cod" class="cod-label">
+    <i class="bi bi-circle"></i> Cash on Delivery
+  </label>
+</div>
+
+{% if form.payment_method.errors %}
+  <div class="error">{{ form.payment_method.errors }}</div>
+{% endif %}
+
+
+      <button type="submit" class="place-order-btn">Place Order</button>
+    </div>
+  </form>
+</div>
+
+<style>
+  .breadcrumb {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #333;
+  }
+  .breadcrumb a {
+    text-decoration: none;
+    color: #0073e6;
+  }
+  .section-title {
+    font-weight: 700;
+    font-size: 26px;
+    margin-bottom: 25px;margin-left: 75px;
+  }
+  .checkout-container {
+    display: flex;
+    gap: 40px;
+  }
+  form {
+    display: flex;
+    gap: 13%;justify-content: center;
+  }
+  .details-form, .cart-summary {
+    border: 1px solid #b2d1e9;
+    border-radius: 8px;
+    padding: 20px 30px;
+  }
+  .details-form {
+   width: 45%;
+  }
+  .cart-summary {
+    width: 25%;
+  }
+  label {
+    font-weight: 500;
+    margin-top: 15px;
+    display: block;
+    color: #111;
+    cursor: pointer;
+  }
+  .required {
+    color: red;
+  }
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"] {
+    width: 100%;
+    height: 45px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1.5px solid #b2d1e9;
+    background-color: #dbe9f2;
+    padding: 0 12px;
+    font-size: 16px;
+  }
+  .save-info {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+  }
+  .save-info label {
+    margin-left: 8px;
+    font-weight: 400;
+  }
+  .cart-summary h3 {
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #b2d1e9;
+    font-size: 16px;
+  }
+  .summary-row.total {
+    font-weight: 700;
+    font-size: 18px;
+    border-bottom: none;
+    margin-bottom: 20px;
+  }
+.payment-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.payment-methods input[type="radio"] {
+  display: none;
+}
+
+.payment-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 2px solid #b2d1e9;
+  border-radius: 12px;
+  background-color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-size: 14px;
+  user-select: none;
+}
+
+.payment-btn i {
+  font-size: 20px;
+}
+
+.payment-methods input[type="radio"]:checked + .payment-btn {
+  border-color: #00a9cc;
+  background-color: #e3faff;
+}
+
+.cod-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.cod-option input[type="radio"] {
+  transform: scale(1.2);
+  margin-right: 6px;
+}
+
+.cod-label {
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+  .place-order-btn {
+    background-color: #00a9cc;
+    border: none;
+    padding: 14px 0;
+    width: 100%;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+  }
+  .error {
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+  }
+  .cart-summary ul {
+  list-style: disc;
+  margin-left: 20px;
+  color: #333;
+  font-size: 14px;
+}
+
+</style>
+
+{% endblock %}

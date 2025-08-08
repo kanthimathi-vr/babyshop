@@ -1,0 +1,293 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block title %}Products | EarthBubs{% endblock %}
+
+{% block extra_head %}
+
+<link rel="stylesheet" href="{% static 'shop/css/product.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="product-header">
+  <p>
+    <a href="{% url 'home' %}">Home</a> › 
+    <a href="{% url 'product_list' %}">Products</a> › 
+   {% if selected_category %}
+  {{ selected_category.name }}
+{% else %}
+  All
+{% endif %}
+</p>
+
+  <!-- Dropdown to filter category -->
+  <form method="get" class="category-filter-form">
+    <select name="category" onchange="this.form.submit()" class="filter-button">
+      <option value="">All</option>
+      {% for cat in categories %}
+        <option value="{{ cat.name }}" {% if selected_category and cat.name == selected_category.name %}selected{% endif %}>{{ cat.name }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+<div class="dropdown">
+  <button class="dropdown-button">Filter by Price</button>
+  <div class="dropdown-content">
+    <a href="?price=0-500{% if filter_category %}&category={{ filter_category }}{% endif %}">Rs. 0 - 500</a>
+    <a href="?price=501-750{% if filter_category %}&category={{ filter_category }}{% endif %}">Rs. 501 - 750</a>
+    <a href="?price=751-1000{% if filter_category %}&category={{ filter_category }}{% endif %}">Rs. 751 - 1000</a>
+  </div>
+</div>
+  </div>
+
+<div class="product-grid">
+  {% for item in page_obj %}
+  <div class="product-card">
+    {% if item.is_new %}
+    <span class="badge">NEW</span>
+    {% endif %}
+    <div class="product-image">
+      <a href="{% url 'product_detail' item.id %}">
+        <img src="{{ item.image.url }}" alt="{{ item.title }}">
+      </a>
+    </div>
+    <div class="product-info cropped-bg">
+      <h3>{{ item.title }}</h3>
+      <div class="rating">
+    
+
+        {% for i in "12345" %}
+          {% if forloop.counter <= item.rating %}
+            <i class="fas fa-star"></i>
+          {% else %}
+            <i class="far fa-star"></i>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="price-box">
+        <span class="mrp">MRP ₹{{ item.mrp }}</span>
+        <span class="price">Price ₹{{ item.price }}</span>
+      </div>
+      <a href="{% url 'product_detail' item.id %}" class="buy-button">Buy</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<br><br><br><br>
+<!-- PAGINATION -->
+<div class="pagination">
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}{% if filter_category %}&category={{ filter_category }}{% endif %}">‹</a>
+  {% endif %}
+
+  {% for num in page_obj.paginator.page_range %}
+    {% if page_obj.number == num %}
+      <span class="current">{{ num }}</span>
+    {% else %}
+      <a href="?page={{ num }}{% if filter_category %}&category={{ filter_category }}{% endif %}">{{ num }}</a>
+    {% endif %}
+  {% endfor %}
+
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{% if filter_category %}&category={{ filter_category }}{% endif %}">›</a>
+  {% endif %}
+</div>
+<style>
+/* Product Header */
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 30px 0 20px;
+  font-size: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filter-button {
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  background-color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-button {
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+  border-radius: 4px;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Grid Layout */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* Always 3 cards */
+  gap: 10%;
+  margin-bottom: 40px;
+  width: 80%;  margin: 0 auto; 
+
+}
+
+/* Each product card */
+.product-card {
+  background-color: white; /* Uniform background */
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease-in-out;
+  border:2px solid#00bcd4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  height: 370px;       /* Fixed height */
+  min-height: 370px;
+  max-height: 370px;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+
+.badge {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  background-color: #00bcd4;
+  color: black;
+  padding: 4px 10px;
+  font-size: 16px;
+  border-radius: 0 0 8px 0;
+  font-weight: 500;
+}
+
+/* Image Styling */
+.product-image {
+  text-align: center;
+  padding: 5px;
+
+  border-radius: 12px;
+}
+
+.product-image img {
+  max-height: 180px;
+  object-fit: contain;
+  width: 100%;
+}
+
+/* Info Section */
+.product-info {
+  text-align: left;
+  margin-top: 10px;width: 100%;padding: 10px;
+  background-color: #94f0fc;position: absolute;bottom: 0;left: 0;
+}
+
+.product-info h3 {
+  font-size: 22px;
+  margin: 10px 0 5px;
+  color: black;
+  font-weight: 600;
+}
+
+/* Rating */
+.rating {
+  color: #f9df4a;
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+/* Price Box */
+.price-box {
+  font-size: 16px;
+  margin: 5px 0 12px;
+}
+
+.price-box .mrp {
+  text-decoration: line-through;
+  color: #888;
+  margin-right: 8px;
+}
+
+.price-box .price {
+   font-size: 18px;
+  margin: 10px 0 5px;
+  color: black;
+  font-weight: 600;
+}
+
+/* Buy Button */
+.buy-button {
+  display: inline-block;
+  background-color: #00bcd4;
+  color: white;
+  padding: 8px 22px;
+  border-radius: 20px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.3s;position: absolute;right: 3px;bottom: 72px;
+}
+
+.buy-button:hover {
+  background-color: #019ab5;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  gap: 10px; /* optional spacing between numbers */
+}
+
+.pagination a, .pagination span {
+  display: inline-block;
+  margin: 0 5px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  color: #003b5c;
+  text-decoration: none;
+}
+
+.pagination .current {
+  background-color: #00bcd4;
+  color: white;
+  font-weight: bold;
+}
+</style>
+
+{% endblock %}

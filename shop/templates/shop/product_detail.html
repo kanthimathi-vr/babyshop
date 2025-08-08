@@ -1,0 +1,241 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}{{ item.title }} | EarthBubs{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'shop/css/product_detail.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<div class="product-detail-container">
+  <div class="product-detail-card">
+  
+
+<div class="three-images">
+  <img src="{% static 'shop/images/Frame 1171275000.png' %}" alt="Image 1">
+  <img src="{% static 'shop/images/Frame 1171275001.png' %}" alt="Image 2">
+  <img src="{% static 'shop/images/Frame 1171275002.png' %}" alt="Image 3">
+</div>
+
+    <!-- Product Image -->
+    <div class="product-image">
+      <img src="{{ item.image.url }}" alt="{{ item.title }}">
+    </div>
+
+    <!-- Product Info -->
+    <div class="product-info">
+      <h1 class="product-title">{{ item.title }}</h1>
+
+      <p class="product-category">Category: {{ item.category.name }}</p>
+      <p>Give your baby the gentle care they deserve with
+EarthBubs Premium Baby Pampers, designed for
+all-day comfort and protection. Crafted with
+ultra-soft, breathable materials, these diapers
+keep your little one dry, happy, and rash-free. The
+super-absorbent core locks in moisture for up to
+12 hours of leak-free protection, while the flexible
+waistband ensures a snug yet comfy fit as your
+baby moves and plays. Plus, a built-in wetness
+indicator makes changing time easier than ever.</p>
+      <!-- Price & MRP -->
+      <p class="product-price">
+        ₹{{ item.price }}
+        {% if item.mrp and item.mrp > item.price %}
+          <span class="product-mrp">₹{{ item.mrp }}</span>
+          <span class="product-discount">
+            {{ item.mrp|floatformat:0|add:"-`item.price`"|floatformat:0 }} 
+          </span>
+        {% endif %}
+      </p>
+
+      <!-- Rating -->
+      <p class="product-rating">
+        {% for i in "12345"|slice:":item.rating" %}
+          <i class="fas fa-star filled-star"></i>
+        {% endfor %}
+        {% for i in "12345"|slice:"item.rating:" %}
+          <i class="far fa-star empty-star"></i>
+        {% endfor %}
+      </p>
+
+      <!-- Add to Cart -->
+      <form action="{% url 'add_to_cart' item.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="add-to-cart-btn">
+          <i class="fas fa-cart-plus"></i> Add to Cart
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+<style>
+  /* Container Styling */
+.product-detail-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+  font-family: 'Poppins', sans-serif;
+}
+
+.product-detail-card {
+  display: flex;
+  max-width: 1200px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  padding: 20px;gap: 20px;
+}
+.three-images {
+  display: flex;
+  gap: 20px;flex-direction: column;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.three-images img {
+  width: 100px;
+  height: 30%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Left: Product Images */
+.product-image {
+  flex: 1;
+  padding: 20px;
+  background-color: #e6f6ff;
+  border-radius: 10px;
+}
+
+.product-image img {
+  width: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* Right: Product Info */
+.product-info {
+  flex: 1;
+  padding: 0 30px;
+}
+
+.product-title {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.product-category {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.product-price {
+  font-size: 24px;
+  font-weight: 600;
+  color: #000;
+}
+
+.product-mrp {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 18px;
+  margin-left: 10px;
+}
+
+.product-discount {
+  color: #f00;
+  font-weight: 500;
+  margin-left: 10px;
+}
+
+/* Rating */
+.product-rating {
+  margin: 15px 0;
+}
+
+.filled-star {
+  color: #ffb600;
+}
+
+.empty-star {
+  color: #ccc;
+}
+
+/* Quantity Selector */
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.quantity-selector button {
+  background-color: #b2e9ff;
+  border: none;
+  padding: 10px 15px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.quantity-selector input {
+  width: 40px;
+  text-align: center;
+  font-size: 16px;
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+/* Add to Cart / Buy Now Buttons */
+.add-to-cart-btn,
+.buy-now-btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background-color: #00b7e9;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  text-align: center;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.add-to-cart-btn:hover,
+.buy-now-btn:hover {
+  background-color: #009cc9;
+}
+
+/* Delivery Info */
+.delivery-box {
+  margin-top: 30px;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+}
+
+.delivery-box p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.delivery-box a {
+  color: #000;
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+</style>
+{% endblock %}

@@ -1,0 +1,230 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}EarthBubs{% endblock %}</title>
+  
+  
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+   
+ body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 600;
+  font-size: 1.5rem;
+  padding: 8px 12px;
+  position: relative;
+ 
+}
+
+.navbar-nav .nav-link.active {
+  background: linear-gradient(to bottom, #e0f7fa, #b2ebf2);
+  border-radius: 5px;
+  color: black !important;
+}
+
+.search-form {
+  border: 2px solid #00bcd4;
+  border-radius: 8px;
+  padding: 3px 10px;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  font-size: 0.95rem;
+  width: 150px;
+}
+
+.search-input::placeholder {
+  color: grey;
+  font-weight: 400;
+}
+
+.search-form button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #333;
+}
+
+.bi-bag,
+.bi-person-circle {
+  font-size: 1.4rem;
+}
+.footer-custom {
+  background-color: #b3ecff;
+  font-family: 'Poppins', sans-serif;
+  color: #000;
+}
+
+.footer-heading {
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  border-bottom: 2px solid #555;
+  padding-bottom: 4px;
+  margin-bottom: 15px;
+  display: inline-block;
+  width: 100%;
+  max-width: 260px;
+}
+
+.footer-link {
+  color: #000;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 6px;
+  transition: color 0.3s;
+  font-size: 1rem;
+}
+
+.footer-link:hover {
+  color: #007bff;
+}
+
+.footer-text {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.footer-divider {
+  border-top: 2px solid #666;
+  opacity: 0.6;
+}
+
+  
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm px-4 py-2">
+  <div class="container">
+    <!-- Logo and Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="{% static 'shop/images/logo.jpeg' %}" width="40" height="40" class="me-2">
+      <span class="fw-bold fs-4">EarthBubs</span>
+    </a>
+
+    <!-- Toggle for mobile (optional) -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav items and right content -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <!-- Centered nav links -->
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-5">
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/products/' %}active{% endif %}" href="{% url 'product_list' %}">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Offers</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/about/' %}active{% endif %}" href="{% url 'about' %}">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/contact/' %}active{% endif %}" href="{% url 'contact' %}">Contacts</a>
+        </li>
+      </ul>
+
+      <!-- Right side: Search + Icons -->
+      <div class="d-flex align-items-center gap-3">
+        <form class="d-flex search-form" role="search">
+          <input class="form-control search-input" type="search" placeholder="Search..." aria-label="Search">
+          <button class="btn btn-transparent p-0 px-2" type="submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+        <a href="#" class="text-dark fs-5"><i class="bi bi-bag"></i></a>
+        <a href="#" class="text-dark fs-5"><i class="bi bi-person-circle"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Main Content -->
+<main>
+  {% block content %}
+  {% endblock %}
+</main>
+
+
+<footer class="mt-5 footer-custom">
+  <div class="container py-4">
+    <div class="row text-md-start text-center">
+      <!-- KNOW -->
+      <div class="col-md-3 mb-4">
+        <h6 class="footer-heading">KNOW</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'about' %}" class="footer-link">About Us</a></li>
+          <li><a href="{% url 'about' %}" class="footer-link">About Earthbubs Store</a></li>
+          <li><a href="#" class="footer-link">Bulk Purchase & Corporate Gifts</a></li>
+        </ul>
+      </div>
+
+      <!-- TERMS -->
+      <div class="col-md-3 mb-4">
+        <h6 class="footer-heading">TERMS & CONDITIONS</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="footer-link">Shipping & Return Policies</a></li>
+          <li><a href="#" class="footer-link">Privacy Policy</a></li>
+          <li><a href="#" class="footer-link">FAQ’s</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-md-4 mb-4">
+        <h6 class="footer-heading">CONTACT US</h6>
+        <p class="footer-text">For Sale: Earthbubs@co.in<a href="mailto:Earthbubs@co.in" class="footer-link"></a></p>
+        <p class="footer-text">Call: +91 1234567890</p>
+        <p class="footer-text">For Complaints: 1800 202 2222</p>
+        <p class="footer-text">Chat Time: Our Team is Available<br>From Monday to Saturday from <br>9.00AM to 8.00PM</p>
+        <p class="footer-text">For Complaints: <a href="#" class="footer-link">Ebcustomercare.com</a></p>
+      </div>
+
+      <!-- FOLLOW -->
+      <div class="col-md-2 mb-4">
+        <h6 class="footer-heading">FOLLOW US</h6>
+        <div class="d-flex justify-content-md-start justify-content-center gap-3 pt-1">
+          <a href="#" class="footer-link fs-5"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="footer-link fs-5"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="footer-link fs-5"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <hr class="footer-divider">
+    <div class="text-center small">
+      <p class="mb-0">Copyright @ 2025 All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

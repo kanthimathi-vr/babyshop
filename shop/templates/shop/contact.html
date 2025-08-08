@@ -1,0 +1,114 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+
+{% block title %}contact - EarthBubs{% endblock %}
+
+
+{% block styles %}
+
+<style>
+form .form-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 15px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid #00d9ff;
+  background-color: transparent;
+  padding: 8px 4px;
+  font-size: 14px;
+}
+
+form textarea {
+  resize: none;
+  height: 100px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+    </ol>
+  </nav>
+
+  <div class="row g-5 mt-4 ">
+    <!-- Contact Info -->
+    <div class="col-md-4 text-dark lh-lg ">
+      <div class="p-4 rounded" style="background-color: #b2ebf2;">
+        <h4 class="fw-bold">Contact Information</h4>
+        <p class="text-muted mb-5">Say something to start a live chat!</p>
+        <ul class="list-unstyled">
+          <li class="mb-3"><i class="bi bi-telephone-fill me-2"></i> +91 1234567890</li>
+          <li class="mb-3"><i class="bi bi-envelope-fill me-2"></i> Earthbuts@gmail.com</li>
+          <li><i class="bi bi-geo-alt-fill me-2"></i> No.5, 12th Main Road, Vijaya Nagar,<br> Velacheri, Chennai - 600 042.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="col-md-8">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="row mb-3">
+          <div class="col">
+            {{ form.first_name.label_tag }}{{ form.first_name }}
+            {{ form.first_name.errors }}
+          </div>
+          <div class="col">
+            {{ form.last_name.label_tag }}{{ form.last_name }}
+            {{ form.last_name.errors }}
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col">
+            {{ form.email.label_tag }}{{ form.email }}
+            {{ form.email.errors }}
+          </div>
+          <div class="col">
+            {{ form.phone.label_tag }}{{ form.phone }}
+            {{ form.phone.errors }}
+          </div>
+        </div>
+
+        <!-- Subject Radio Buttons -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Select Subject?</label>
+          <div class="d-flex flex-wrap gap-3">
+            {% for radio in form.subject %}
+              <div class="form-check">
+                {{ radio.tag }}
+                {{ radio.choice_label }}
+              </div>
+            {% endfor %}
+          </div>
+          {{ form.subject.errors }}
+        </div>
+
+        <!-- Message Box -->
+        <div class="mb-4">
+          {{ form.message.label_tag }}{{ form.message }}
+          {{ form.message.errors }}
+        </div>
+<div style="text-align: right;">
+  <button type="submit" class="btn btn-info text-white px-4 py-2 rounded">
+    Send Message
+  </button>
+</div></form>
+    </div>
+  </div>
+</div>
+{% endblock %}

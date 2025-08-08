@@ -1,0 +1,57 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block content %}
+<div class="breadcrumb">
+  <a href="{% url 'home' %}">Home</a> &gt; 
+  <a href="{% url 'cart_view' %}">Add to Cart</a> &gt; 
+  Payments &gt; Order Complete
+</div>
+
+<div class="order-complete-container">
+  <img src="{% static 'shop/images/success.png' %}" alt="Order Complete" class="order-image">
+  <p class="order-id">Order ID: {{ order_id }}</p>
+  <h2>Your Order Is Completed!</h2>
+  <p>Thank you for your order! Your order is being processed and will be completed within 3–6 hours. You will receive an email confirmation when your order is completed.</p>
+</div>
+
+<style>
+  .breadcrumb {
+    font-size: 14px;
+    margin-bottom: 30px;
+    color: #333;
+  }
+  .breadcrumb a {
+    text-decoration: none;
+    color: #0073e6;
+  }
+  .order-complete-container {
+    text-align: center;
+    margin-top: 50px;
+    font-family: 'Arial', sans-serif;
+  }
+  .order-image {
+    max-width: 600px;
+    margin-bottom: 15px;
+  }
+  .order-id {
+    font-weight: 500;
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 15px;
+  }
+  h2 {
+    font-weight: 700;
+    font-size: 26px;
+    color: #162a57;
+    margin-bottom: 10px;
+  }
+  p {
+    font-weight: 400;
+    font-size: 16px;
+    color: #808080;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+</style>
+
+{% endblock %}
